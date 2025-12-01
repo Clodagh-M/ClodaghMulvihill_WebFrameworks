@@ -1,0 +1,12 @@
+extends layout
+
+block content
+  .container
+    input#search.form-control(type='search' placeholder='search...' style='margin-bottom: 20px;')
+    .row
+      .col-md-6.col-lg-4.col-xl-3
+        .error= message
+        app-home-list Loading
+
+block scripts
+  script(src='/build/main-MKVMCS3K.js')

@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@angular/cli": "^20.3.11",
+    "@angular/platform-browser-dynamic": "^21.0.0"
+  }
+}
