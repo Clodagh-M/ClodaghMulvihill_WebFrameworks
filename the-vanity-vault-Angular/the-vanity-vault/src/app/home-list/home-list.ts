@@ -14,7 +14,7 @@ export class Product {
 @Component({
   selector: 'app-home-list',
   templateUrl: './home-list.html',
-  providers: [TheVanityVaultData],
+  standalone: true,
   styleUrl: './home-list.css'
 })
 export class HomeList implements OnInit {
