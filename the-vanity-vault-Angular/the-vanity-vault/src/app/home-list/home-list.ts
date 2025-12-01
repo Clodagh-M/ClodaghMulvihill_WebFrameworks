@@ -14,7 +14,7 @@ export class Product {
 @Component({
   selector: 'app-home-list',
   templateUrl: './home-list.html',
-  standalone: true,
+  standalone: true, 
   styleUrl: './home-list.css'
 })
 export class HomeList implements OnInit {
@@ -30,7 +30,7 @@ export class HomeList implements OnInit {
       })
       .catch(error => {
         console.error('Error fetching products:', error);
-        this.products = []; // Fallback to empty array
+        this.products = [];
       });
   }
 
