@@ -7,18 +7,235 @@ html
     link(rel='stylesheet', href='/stylesheets/font-awesome.min.css')
     link(rel='stylesheet', href='/stylesheets/style.css')
     link(rel='stylesheet', href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css')
+    style.
+      :root {
+        --primary-color: #bd4f98;
+        --primary-light: #e8a8d0;
+        --primary-dark: #8a3a70;
+        --bg-gradient: linear-gradient(135deg, #fdf6f9 0%, #fff0f5 100%);
+        --shadow-sm: 0 2px 15px rgba(189, 79, 152, 0.08);
+        --shadow-md: 0 5px 25px rgba(189, 79, 152, 0.12);
+        --transition: all 0.3s ease;
+      }
+      
+      body {
+        background: var(--bg-gradient);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .navbar {
+        background: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(189, 79, 152, 0.1);
+        box-shadow: var(--shadow-sm);
+        height: 80px;
+        padding: 0 2rem;
+      }
+      
+      .nav-container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 100%;
+      }
+      
+      .nav-brand {
+        color: var(--primary-color) !important;
+        font-size: 1.8rem;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        text-decoration: none;
+        transition: var(--transition);
+        position: relative;
+        padding: 0.5rem 1rem;
+      }
+      
+      .nav-brand:hover {
+        color: var(--primary-dark) !important;
+        transform: translateY(-1px);
+      }
+      
+      .nav-brand.main {
+        font-size: 2.2rem;
+        background: linear-gradient(45deg, var(--primary-color), var(--primary-dark));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .nav-link {
+        color: var(--primary-color) !important;
+        font-weight: 500;
+        padding: 0.75rem 1.5rem !important;
+        border-radius: 25px;
+        transition: var(--transition);
+        margin: 0 0.5rem;
+        text-decoration: none;
+      }
+      
+      .nav-link:hover {
+        background: rgba(189, 79, 152, 0.08);
+        transform: translateY(-2px);
+      }
+      
+      .nav-link.active {
+        background: linear-gradient(45deg, var(--primary-color), var(--primary-dark));
+        color: white !important;
+      }
+      
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        color: var(--primary-color);
+      }
+      
+      .welcome-text {
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      
+      .welcome-text i {
+        color: var(--primary-light);
+      }
+      
+      .btn-logout {
+        background: transparent;
+        border: 1.5px solid var(--primary-color);
+        color: var(--primary-color);
+        padding: 0.5rem 1.25rem;
+        border-radius: 25px;
+        font-weight: 500;
+        transition: var(--transition);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      
+      .btn-logout:hover {
+        background: var(--primary-color);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-sm);
+        text-decoration: none;
+      }
+      
+      .container {
+        flex: 1;
+        padding-top: 2rem;
+        max-width: 1200px;
+      }
+      
+      footer {
+        margin-top: auto;
+        padding: 2rem 0;
+        border-top: 1px solid rgba(189, 79, 152, 0.1);
+        background: rgba(255, 255, 255, 0.8);
+      }
+      
+      .footer-content {
+        text-align: center;
+        color: var(--primary-color);
+        font-size: 0.9rem;
+        opacity: 0.8;
+      }
+      
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 0 1rem;
+          height: 70px;
+        }
+        
+        .nav-brand {
+          font-size: 1.4rem;
+        }
+        
+        .nav-brand.main {
+          font-size: 1.8rem;
+        }
+        
+        .nav-container {
+          flex-wrap: wrap;
+        }
+        
+        .user-info {
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 0.5rem;
+        }
+        
+        body {
+          padding-top: 70px;
+        }
+      }
+      
+      @media (max-width: 576px) {
+        .nav-container {
+          justify-content: center;
+          flex-direction: column;
+          gap: 0.5rem;
+          padding: 0.5rem 0;
+        }
+        
+        .nav-brand {
+          padding: 0.25rem;
+        }
+        
+        .user-info {
+          flex-direction: row;
+          justify-content: center;
+          width: 100%;
+        }
+        
+        body {
+          padding-top: 90px;
+        }
+      }
+
   body
-    nav.navbar.fixed-top.navbar-toggleable-md.navbar-inverse.d-flex.justify-content-space-between
-      a.navbar-brand(href='/about' style="color: #bd4f98; width: 10%; font-weight: lighter; text-align: center") about us
-      a.navbar-brand(href='/' style="color: #bd4f98; width: 80%; font-weight: bold; text-align: center") the vanity vault
-      a.navbar-brand(href='' style="color: #bd4f98; width: 10%; font-weight: lighter; text-align: center") T00244486
+    nav.navbar.navbar-expand-lg.fixed-top.navbar-light
+      .nav-container
+        a.nav-link(href='/about') About Us
+        
+        a.nav-brand.main(href='/') 
+          i.fas.fa-gem(style="margin-right: 10px;")
+          | The Vanity Vault
+        
+        if user
+          .user-info
+            span.welcome-text
+              i.fas.fa-user-circle
+              | Welcome, #{user.forename}
+            a.btn-logout(href='/logout')
+              i.fas.fa-sign-out-alt
+              | Logout
+        else
+          a.nav-link(href='/login')
+            i.fas.fa-sign-in-alt
+            | Login
+    
     .container
       block content
+      
       footer
         .row
           .col-12
-            small &copy; Clodagh Mulvihill | 2025
+            .footer-content
+              p.m-0
+                i.fas.fa-copyright
+                |  Clodagh Mulvihill | 2025
+              p.m-0.mt-2
+                small
+                  i.fas.fa-heart(style="color: #bd4f98; margin: 0 5px;")
+                  
+    
     block scripts
-      
-
-

@@ -7,7 +7,7 @@ block content
     p(class='text-center')
         | Don't Have An Account? 
         a(href='/' style="color: #bd4f98")
-          |Register
+          | Register
     
     if error
       div.alert.alert-danger(role="alert")= error
@@ -16,11 +16,11 @@ block content
       div(style="margin-bottom: 20px;")
         label.form-label(for='email')
           | Email Address
-        input#email.form-control(type='email' name='email' required='required' placeholder='Enter your email')
+        input#email.form-control(type='email' name='email' required='required' placeholder='Enter your email' value=email || '')
       div(style="margin-bottom: 20px;")
         label.form-label(for='password')
           | Password
-        input#password.form-control(type='password' name='password' required='required' placeholder='Enter your password' minlength='6')
+        input#password.form-control(type='password' name='password' required='required' placeholder='Enter your password')
       div(class='text-center')
         button(class='btn btn-primary text-center' style="width: 150px;" type='submit')
           | Login

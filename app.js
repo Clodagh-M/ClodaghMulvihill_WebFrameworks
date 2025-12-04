@@ -8,6 +8,12 @@ var logger = require('morgan');
 
 const apiRoutes = require('./app_api/routes/index');
 const indexRoutes = require('./app_server/routes/index');
+const session = require('express-session');
+const passport = require('passport');
+const flash = require('connect-flash');
+
+// Load passport configuration (strategies, serialize/deserialize)
+require('./app_api/config/passport');
 
 var app = express();
 
@@ -27,6 +33,19 @@ app.use('/api', function(req, res, next) {
     res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
     next();
 });
+
+// Session MUST come before connect-flash and passport.session
+app.use(session({
+    secret: 'secret',
+    resave: false,
+    saveUninitialized: false
+}));
+
+// Flash middleware depends on sessions
+app.use(flash());
+
+app.use(passport.initialize());
+app.use(passport.session());
 
 app.use('/', indexRoutes);
 app.use('/api', apiRoutes);

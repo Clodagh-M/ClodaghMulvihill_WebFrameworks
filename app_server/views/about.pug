@@ -2,33 +2,349 @@ extends layout
 
 block content
   .container.mt-4
-    .row.justify-content-center
-      .col-md-10.col-lg-8
-        .about-page
-          h1.text-center.mb-12 About Vanity Vault
+    .about-page
+      // Hero Section
+      .row.justify-content-center.mb-12
+        .col-12.text-center
+          .hero-section.mb-6
+            .icon-container.mb-4
+              i.fas.fa-gem.fa-4x(style="color: #bd4f98;")
+            h1.display-4.fw-bold.mb-3.gradient-text About The Vanity Vault
+            p.lead.text-muted.mb-4 A curated collection of beauty insights, powered by modern technology
+            .divider.mx-auto
+              .line
+              i.fas.fa-star(style="color: #bd4f98; margin: 0 1rem;")
+              .line
+      
+      // Main Content
+      .row.justify-content-center.g-8
+        .col-lg-8
           .about-content
-            .card
+            .glass-card.p-6.mb-8
               .card-body
-                p.card-text
-                  | The Vanity Vault is a simple Express.js application which allows users to register accounts, login, and view reviewed beauty products. Pug files, which use Bootstrap components, such as a grid and cards, create the responsive and consistent views (UI pages). MongoDB Atlas is used to store the database on the cloud which is beneficial as it is fully managed. Atlas handles many administrative tasks like backups, scaling, and maintenance. The database schema is created using Mongoose, an Object Data Modelling (ODM) library for MongoDB.
+                .section-title.mb-5
+                  h2.mb-3 
+                    i.fas.fa-sparkle.text-primary.me-3
+                    | Our Mission
+                  .title-underline
                 
-      .col-md-2.col-lg-4
-          .tech-stack.mt-5
-            h3.text-center.mb-12 Technology Stack
-            .row.text-center
-              .col-md-12.col-6.mb-8
-                .tech-item
-                  i.fab.fa-node-js.fa-2x.text-success.mb-2
-                  h6 Express.js
-              .col-md-12.col-6.mb-8
-                .tech-item
-                  i.fas.fa-database.fa-2x.text-info.mb-2
-                  h6 MongoDB Atlas
-              .col-md-12.col-6.mb-8
-                .tech-item
-                  i.fas.fa-leaf.fa-2x.text-success.mb-2
-                  h6 Mongoose ODM
-              .col-md-12.col-6.mb-8
-                .tech-item
-                  i.fab.fa-bootstrap.fa-2x.text-primary.mb-2
-                  h6 Bootstrap
+                p.card-text.about-description
+                  | Welcome to 
+                  span.highlight The Vanity Vault
+                  | , where beauty meets technology. We've created an elegant platform that allows beauty enthusiasts to discover, share, and explore reviewed beauty products in a beautifully designed digital space.
+                
+                p.card-text.about-description.mt-4
+                  | Built with modern web technologies, Vanity Vault offers a seamless experience from registration to discovery. Our Express.js foundation ensures robust performance, while MongoDB Atlas provides secure, cloud-based data management. The entire experience is wrapped in a responsive, Bootstrap-powered interface that looks stunning on any device.
+                
+                p.card-text.about-description.mt-4
+                  | Using Pug templates with elegant Bootstrap components, we've crafted a consistent, responsive user interface that prioritizes both aesthetics and usability. Mongoose ODM structures our data efficiently, making every interaction smooth and delightful.
+        
+        .col-lg-4
+          .tech-stack-section
+            .glass-card.p-6.sticky-sidebar
+              .card-body
+                .section-title.mb-5
+                  h3.mb-3
+                    i.fas.fa-code.text-primary.me-3
+                    | Technology Stack
+                  .title-underline-sm
+                
+                .tech-grid.mt-4
+                  .tech-item.p-4.mb-4
+                    .tech-icon.mb-3
+                      i.fab.fa-node-js.fa-3x(style="color: #68a063;")
+                    h5.mb-2 Express.js
+                    p.small.text-muted.mb-0 Fast, unopinionated web framework for Node.js
+                  
+                  .tech-item.p-4.mb-4
+                    .tech-icon.mb-3
+                      i.fas.fa-database.fa-3x(style="color: #4db33d;")
+                    h5.mb-2 MongoDB Atlas
+                    p.small.text-muted.mb-0 Fully managed cloud database service
+                  
+                  .tech-item.p-4.mb-4
+                    .tech-icon.mb-3
+                      i.fas.fa-leaf.fa-3x(style="color: #83b300;")
+                    h5.mb-2 Mongoose ODM
+                    p.small.text-muted.mb-0 Elegant MongoDB object modeling
+                  
+                  .tech-item.p-4
+                    .tech-icon.mb-3
+                      i.fab.fa-bootstrap.fa-3x(style="color: #7952b3;")
+                    h5.mb-2 Bootstrap 5
+                    p.small.text-muted.mb-0 Responsive front-end framework
+      
+      // Features Section
+      .row.mt-12
+        .col-12
+          .glass-card.p-6
+            .card-body
+              .section-title.mb-6.text-center
+                h2.mb-3
+                  i.fas.fa-star.text-primary.me-3
+                  | Key Features
+                .title-underline.mx-auto
+              
+              .row.g-6.mt-4
+                .col-md-4
+                  .feature-card.p-4.text-center
+                    .feature-icon.mb-4
+                      i.fas.fa-user-plus.fa-2x(style="color: #bd4f98;")
+                    h4.h5.mb-3 Secure Registration
+                    p.small.text-muted Easy and secure account creation with encrypted credentials
+                
+                .col-md-4
+                  .feature-card.p-4.text-center
+                    .feature-icon.mb-4
+                      i.fas.fa-search.fa-2x(style="color: #bd4f98;")
+                    h4.h5.mb-3 Curated Discovery
+                    p.small.text-muted Browse professionally reviewed beauty products
+                
+                .col-md-4
+                  .feature-card.p-4.text-center
+                    .feature-icon.mb-4
+                      i.fas.fa-mobile-alt.fa-2x(style="color: #bd4f98;")
+                    h4.h5.mb-3 Responsive Design
+                    p.small.text-muted Beautiful experience on desktop, tablet, and mobile
+      
+      // Footer CTA
+      .row.justify-content-center.mt-12
+        .col-md-8.text-center
+          .cta-section.p-6
+            i.fas.fa-heart.fa-2x.mb-4(style="color: #bd4f98;")
+            h3.mb-4 Join Our Beauty Community
+            p.mb-5.text-muted Experience the perfect blend of beauty and technology. Create your account today and start exploring curated beauty products.
+            
+            if user
+              a.btn.btn-primary.btn-lg.px-5(href='/')
+                i.fas.fa-gem.me-2
+                | Explore Products
+            else
+              a.btn.btn-primary.btn-lg.px-5.me-3(href='/')
+                i.fas.fa-user-plus.me-2
+                | Get Started
+              a.btn.btn-outline-primary.btn-lg.px-5(href='/login')
+                i.fas.fa-sign-in-alt.me-2
+                | Login
+
+block scripts
+  style.
+    :root {
+      --primary-color: #bd4f98;
+      --primary-light: #e8a8d0;
+      --primary-dark: #8a3a70;
+      --gradient: linear-gradient(135deg, #bd4f98 0%, #8a3a70 100%);
+      --glass-bg: rgba(255, 255, 255, 0.9);
+      --shadow: 0 8px 32px rgba(189, 79, 152, 0.1);
+    }
+    
+    .about-page {
+      padding: 2rem 0;
+    }
+    
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .hero-section {
+      padding: 4rem 0;
+    }
+    
+    .icon-container {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .divider .line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+    }
+    
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .glass-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(189, 79, 152, 0.15);
+    }
+    
+    .section-title {
+      position: relative;
+    }
+    
+    .title-underline {
+      width: 60px;
+      height: 3px;
+      background: var(--gradient);
+      border-radius: 2px;
+    }
+    
+    .title-underline-sm {
+      width: 40px;
+      height: 2px;
+      background: var(--gradient);
+      border-radius: 2px;
+    }
+    
+    .about-description {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #555;
+    }
+    
+    .highlight {
+      background: linear-gradient(120deg, var(--primary-light) 0%, transparent 100%);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+    
+    .tech-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    
+    .tech-item {
+      background: white;
+      border-radius: 15px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(189, 79, 152, 0.1);
+    }
+    
+    .tech-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: var(--primary-light);
+    }
+    
+    .tech-icon {
+      transition: transform 0.3s ease;
+    }
+    
+    .tech-item:hover .tech-icon {
+      transform: scale(1.1);
+    }
+    
+    .feature-card {
+      background: white;
+      border-radius: 15px;
+      height: 100%;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(189, 79, 152, 0.1);
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+    
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, rgba(189, 79, 152, 0.1) 0%, rgba(138, 58, 112, 0.05) 100%);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    
+    .feature-card:hover .feature-icon {
+      background: var(--gradient);
+    }
+    
+    .feature-card:hover .feature-icon i {
+      color: white !important;
+    }
+    
+    .cta-section {
+      background: linear-gradient(135deg, rgba(189, 79, 152, 0.05) 0%, rgba(138, 58, 112, 0.02) 100%);
+      border-radius: 20px;
+      border: 1px solid rgba(189, 79, 152, 0.1);
+    }
+    
+    .btn-primary {
+      background: var(--gradient);
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 25px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(189, 79, 152, 0.3);
+    }
+    
+    .btn-outline-primary {
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+      border-radius: 25px;
+      padding: 0.75rem 2rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-outline-primary:hover {
+      background: var(--gradient);
+      border-color: transparent;
+      color: white;
+      transform: translateY(-2px);
+    }
+    
+    .sticky-sidebar {
+      position: sticky;
+      top: 100px;
+    }
+    
+    /* Spacing utilities */
+    .mb-12 { margin-bottom: 5rem !important; }
+    .mt-12 { margin-top: 5rem !important; }
+    .g-8 { gap: 3rem !important; }
+    .p-6 { padding: 3rem !important; }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-section {
+        padding: 2rem 0;
+      }
+      
+      .display-4 {
+        font-size: 2.5rem;
+      }
+      
+      .p-6 {
+        padding: 2rem !important;
+      }
+      
+      .mb-12, .mt-12 {
+        margin: 3rem 0 !important;
+      }
+      
+      .sticky-sidebar {
+        position: static;
+      }
+    }

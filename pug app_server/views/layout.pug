@@ -1,0 +1,32 @@
+doctype html
+html
+  head
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title= title
+    link(rel='stylesheet', href='/stylesheets/bootstrap.min.css')
+    link(rel='stylesheet', href='/stylesheets/font-awesome.min.css')
+    link(rel='stylesheet', href='/stylesheets/style.css')
+    link(rel='stylesheet', href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css')
+  body
+    //- Top navigation: About (left) | Brand (center) | Login/User (right)
+    nav.navbar.fixed-top(style="background-color:#ffd5f1; border-bottom:1px solid #bd4f98;")
+      .container.d-flex.align-items-center
+        a.nav-link(href='/about' style="color:#bd4f98; font-weight:500; padding:0.35rem 0.75rem;") About
+        a.navbar-brand.mx-auto(href='/' style="color:#bd4f98; font-weight:700; letter-spacing:0.5px; text-transform:capitalize;") The Vanity Vault
+        if user
+          //- Show forename when available, fall back to email
+          .d-flex.align-items-center
+            span(style="color:#6c3a59; margin-right:12px; font-weight:600") Welcome, #{user.forename || user.email}
+            a.btn.btn-sm(href='/logout' style="background:#bd4f98; color:#fff; border-color:#bd4f98") Logout
+        else
+          a.btn.btn-sm(href='/login' style="color:#bd4f98; border:1px solid #bd4f98; background:transparent") Login
+
+    .container(style="padding-top:90px;")
+      block content
+
+      footer.mt-5
+        .row
+          .col-12.text-center
+            small &copy; Clodagh Mulvihill | 2025
+
+    block scripts

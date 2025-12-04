@@ -1,5 +1,6 @@
 // home-list.ts
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { TheVanityVaultData } from '../the-vanity-vault-data';
 
 export class Product {
@@ -14,19 +15,24 @@ export class Product {
 @Component({
   selector: 'app-home-list',
   templateUrl: './home-list.html',
-  standalone: true, 
-  styleUrl: './home-list.css'
+  standalone: true,
+  imports: [CommonModule],
+  styleUrls: ['./home-list.css']
 })
 export class HomeList implements OnInit {
   constructor(private theVanityVaultData: TheVanityVaultData) { }
 
   products: Product[] = [];
 
+  ngOnInit(): void {
+    this.getProducts();
+  }
+
   private getProducts(): void {
     this.theVanityVaultData
       .getProducts()
-      .then(foundProducts => {
-        this.products = foundProducts;
+      .then((foundProducts: any[]) => {
+        this.products = (foundProducts || []) as Product[];
       })
       .catch(error => {
         console.error('Error fetching products:', error);
@@ -34,15 +40,15 @@ export class HomeList implements OnInit {
       });
   }
 
-  ngOnInit() { 
-    this.getProducts();
-  }
-
   getStars(rating: number): { filled: boolean }[] {
-    const stars = [];
+    const stars: { filled: boolean }[] = [];
     for (let i = 1; i <= 5; i++) {
       stars.push({ filled: i <= rating });
     }
     return stars;
+  }
+
+  trackById(index: number, item: Product): string {
+    return item._id;
   }
 }
